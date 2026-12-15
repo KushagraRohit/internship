@@ -1,75 +1,28 @@
-document.addEventListener('DOMContentLoaded', () => {
-    
-    const navItems = document.querySelectorAll('.nav-item[data-target]');
-    const pageSections = document.querySelectorAll('.page-section');
-    const actionCards = document.querySelectorAll('.action-card[data-target]');
-    const signoutBtn = document.getElementById('btn-signout');
-    const forms = document.querySelectorAll('form');
+let index = 0;
+const contents = [
+    { title: "Complete Auth Flow 1", text: "Beautiful dark/light mode with smooth transitions, persisted across all pages and sessions." },
+    { title: "Complete Auth Flow 2", text: "Beautiful dark/light mode with smooth transitions, persisted across all pages and sessions." },
+    { title: "Complete Auth Flow 3", text: "Beautiful dark/light mode with smooth transitions, persisted across all pages and sessions." }
+];
 
-    const navigateTo = (targetId) => {
-        
-        pageSections.forEach(section => {
-            section.classList.add('hidden');
-            section.classList.remove('active-section');
-        });
+function update() {
+    document.querySelector('.slider-content h3').innerText = contents[index].title;
+    document.querySelector('.slider-content p').innerText = contents[index].text;
+    document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === index));
+}
 
-        
-        navItems.forEach(item => {
-            item.classList.remove('active');
-        });
+function next() {
+    index = (index + 1) % contents.length;
+    update();
+}
 
-        
-        const targetSection = document.getElementById(targetId);
-        if (targetSection) {
-            targetSection.classList.remove('hidden');
-            targetSection.classList.add('active-section');
-        }
-
-        
-        const activeNavItem = document.querySelector(`.nav-item[data-target="${targetId}"]`);
-        if (activeNavItem) {
-            activeNavItem.classList.add('active');
-        }
-    };
-
-    navItems.forEach(item => {
-        item.addEventListener('click', (e) => {
-            const targetId = item.getAttribute('data-target');
-            navigateTo(targetId);
-        });
-    });
-
-   
-    actionCards.forEach(card => {
-        card.addEventListener('click', () => {
-            const targetId = card.getAttribute('data-target');
-            navigateTo(targetId);
-        });
-    });
+function prev() {
+    index = (index - 1 + contents.length) % contents.length;
+    update();
+}
 
 
-    forms.forEach(form => {
-        form.addEventListener('submit', (e) => {
-            e.preventDefault(); 
-            
-            
-            alert('Form submitted successfully! (This is a demo)');
-        });
-    });
+setInterval(next, 4000);
 
-  if (signoutBtn) {
-        signoutBtn.addEventListener('click', () => {
-            const userWantsToSignOut = confirm("Are you sure you want to sign out?");
-            
-           
-            if (userWantsToSignOut) {
-                
-                 localStorage.clear(); 
-                
-                
-                window.location.href = '../LoginPage/index.html';
-            }
-            
-        });
-    }
-});
+
+update();
