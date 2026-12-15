@@ -1,75 +1,24 @@
-document.addEventListener('DOMContentLoaded', () => {
-    
-    const navItems = document.querySelectorAll('.nav-item[data-target]');
-    const pageSections = document.querySelectorAll('.page-section');
-    const actionCards = document.querySelectorAll('.action-card[data-target]');
-    const signoutBtn = document.getElementById('btn-signout');
-    const forms = document.querySelectorAll('form');
+document.getElementById('registrationForm').addEventListener('submit', function (e) {
+    e.preventDefault();
 
-    const navigateTo = (targetId) => {
-        
-        pageSections.forEach(section => {
-            section.classList.add('hidden');
-            section.classList.remove('active-section');
-        });
-
-        
-        navItems.forEach(item => {
-            item.classList.remove('active');
-        });
-
-        
-        const targetSection = document.getElementById(targetId);
-        if (targetSection) {
-            targetSection.classList.remove('hidden');
-            targetSection.classList.add('active-section');
-        }
-
-        
-        const activeNavItem = document.querySelector(`.nav-item[data-target="${targetId}"]`);
-        if (activeNavItem) {
-            activeNavItem.classList.add('active');
-        }
-    };
-
-    navItems.forEach(item => {
-        item.addEventListener('click', (e) => {
-            const targetId = item.getAttribute('data-target');
-            navigateTo(targetId);
-        });
-    });
-
-   
-    actionCards.forEach(card => {
-        card.addEventListener('click', () => {
-            const targetId = card.getAttribute('data-target');
-            navigateTo(targetId);
-        });
-    });
-
-
-    forms.forEach(form => {
-        form.addEventListener('submit', (e) => {
-            e.preventDefault(); 
-            
-            
-            alert('Form submitted successfully! (This is a demo)');
-        });
-    });
-
-  if (signoutBtn) {
-        signoutBtn.addEventListener('click', () => {
-            const userWantsToSignOut = confirm("Are you sure you want to sign out?");
-            
-           
-            if (userWantsToSignOut) {
-                
-                 localStorage.clear(); 
-                
-                
-                window.location.href = '../LoginPage/index.html';
-            }
-            
-        });
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+    const confirmPassword = document.getElementById('confirmPassword').value;
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailPattern.test(email)) {
+        alert("Please enter a valid email address.");
+        return;
     }
+    const passPattern = /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,}$/;
+    if (!passPattern.test(password)) {
+        alert("Password must be at least 8 characters long and include both letters and numbers.");
+        return;
+    }
+
+    if (password !== confirmPassword) {
+        alert("Passwords do not match!");
+        return;
+    }
+
+    alert("Account created successfully!");
 });
